@@ -40,6 +40,7 @@ struct ChatWebView: UIViewRepresentable {
 
     func updateUIView(_ view: WKWebView, context: Context) {
         context.coordinator.parent = self
+        context.coordinator.textScale = context.environment.dynamicTypeSize.chatScale
     }
 
     static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
@@ -51,6 +52,7 @@ struct ChatWebView: UIViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
         var parent: ChatWebView
         weak var mainWebView: WKWebView?
+        var textScale = 1.0 { didSet { if textScale != oldValue { sendTextScale() } } }
 
         init(parent: ChatWebView) { self.parent = parent }
 
@@ -66,6 +68,16 @@ struct ChatWebView: UIViewRepresentable {
             #endif
             parent.popup = PopupWindow(webView: child)
             return child
+        }
+
+        /// `pageZoom` would push the page past the screen's edge. The page scales itself, so its lines wrap again.
+        private func sendTextScale() {
+            mainWebView?.evaluateJavaScript(
+                "document.documentElement.style.setProperty('--text-scale', '\(textScale)')", completionHandler: nil)
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            if webView === mainWebView { sendTextScale() }
         }
 
         func webViewDidClose(_ webView: WKWebView) {

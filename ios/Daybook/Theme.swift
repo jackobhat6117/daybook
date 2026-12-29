@@ -18,3 +18,17 @@ enum Theme {
                 blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
     }
 }
+
+extension DynamicTypeSize {
+    /// The chat page sets its text in pixels, so the page is scaled to follow the phone's text size.
+    /// It stops at 1.6 because the page needs about 250 points of width.
+    var chatScale: Double {
+        switch self {
+        case .xSmall, .small, .medium, .large: 1
+        case .xLarge: 1.1
+        case .xxLarge: 1.2
+        case .xxxLarge: 1.35
+        default: 1.6
+        }
+    }
+}

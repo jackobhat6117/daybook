@@ -4,7 +4,8 @@ body { background: #fff; }
 @media (prefers-color-scheme: dark) { body { background: #17181d; } }
 /* The app is the frame, so the chat fills it without a card of its own. */
 #root > .aic-inline { height: auto; border: 0; border-radius: 0; box-shadow: none; }
-#root { display: flex; flex-direction: column; }
+/* The app sets --text-scale from the phone's text size. */
+#root { display: flex; flex-direction: column; zoom: var(--text-scale, 1); }
 #root > :last-child { flex: 1; min-height: 0; }
 .bridge-check { padding: 8px 16px; font-size: 13px; }
 .bridge-check button { min-height: 44px; font: inherit; }
