@@ -76,3 +76,34 @@ struct ToolArgumentsTests {
         #expect(throws: ToolError.self) { try ToolArguments.minutes(1e300, name: "m") }
     }
 }
+
+@MainActor
+struct ConfirmationTests {
+    let change = ProposedChange(heading: "Add?", title: "Gym", time: nil, destination: "Home")
+
+    @Test(arguments: [true, false])
+    func theUsersAnswerComesBack(approved: Bool) async throws {
+        let center = ConfirmationCenter()
+        let answer = Task { try await center.confirm(change) }
+        while center.pending == nil { await Task.yield() }
+        center.resolve(approved)
+        #expect(try await answer.value == approved)
+        #expect(center.pending == nil)
+    }
+
+    @Test func aSecondChangeWaitsItsTurn() async throws {
+        let center = ConfirmationCenter()
+        let first = Task { try await center.confirm(change) }
+        while center.pending == nil { await Task.yield() }
+        await #expect(throws: ToolError.busy) { try await center.confirm(change) }
+        center.resolve(false)
+        #expect(try await first.value == false)
+    }
+
+    @Test func definitionsAreValidJSON() throws {
+        let tools = try JSONSerialization.jsonObject(with: Data(CalendarTools.definitionsJSON.utf8)) as? [[String: Any]]
+        #expect(tools?.compactMap { $0["name"] as? String }
+            == ["list_events", "find_free_time", "add_event", "add_reminder"])
+        #expect(tools?.allSatisfy { $0["inputSchema"] is [String: Any] } == true)
+    }
+}

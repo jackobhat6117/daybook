@@ -14,13 +14,17 @@ struct PopupWebView: UIViewRepresentable {
 
 struct ChatWebView: UIViewRepresentable {
     let url: URL
+    let tools: CalendarTools
     @Binding var popup: PopupWindow?
     @Binding var loadError: String?
 
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
 
     func makeUIView(context: Context) -> WKWebView {
-        let webView = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
+        let configuration = WKWebViewConfiguration()
+        configuration.userContentController.addScriptMessageHandler(
+            ToolBridge(tools: tools), contentWorld: .page, name: ToolBridge.name)
+        let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         #if DEBUG
@@ -33,6 +37,11 @@ struct ChatWebView: UIViewRepresentable {
 
     func updateUIView(_ view: WKWebView, context: Context) {
         context.coordinator.parent = self
+    }
+
+    static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
+        view.configuration.userContentController.removeScriptMessageHandler(
+            forName: ToolBridge.name, contentWorld: .page)
     }
 
     @MainActor

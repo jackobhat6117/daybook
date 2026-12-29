@@ -1,13 +1,21 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var confirmations: ConfirmationCenter
+    @State private var tools: CalendarTools
     @State private var popup: PopupWindow?
     @State private var loadError: String?
     @State private var reloadToken = 0
 
+    init() {
+        let center = ConfirmationCenter()
+        _confirmations = State(initialValue: center)
+        _tools = State(initialValue: CalendarTools(confirmations: center))
+    }
+
     var body: some View {
         NavigationStack {
-            ChatWebView(url: AppConfig.chatURL, popup: $popup, loadError: $loadError)
+            ChatWebView(url: AppConfig.chatURL, tools: tools, popup: $popup, loadError: $loadError)
                 .id(reloadToken)
                 .overlay {
                     if let loadError {
@@ -24,6 +32,9 @@ struct ContentView: View {
                         .background(.background)
                     }
                 }
+                .sheet(item: pendingChange) { change in
+                    ConfirmationSheet(change: change) { confirmations.resolve($0) }
+                }
                 .navigationTitle("Daybook")
                 .navigationBarTitleDisplayMode(.inline)
         }
@@ -39,5 +50,10 @@ struct ContentView: View {
                     }
             }
         }
+    }
+
+    /// Swiping the sheet away counts as "Don't add".
+    private var pendingChange: Binding<ProposedChange?> {
+        Binding(get: { confirmations.pending }, set: { if $0 == nil { confirmations.resolve(false) } })
     }
 }
