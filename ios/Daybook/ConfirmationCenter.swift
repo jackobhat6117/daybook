@@ -40,8 +40,9 @@ struct ConfirmationSheet: View {
             Form {
                 Section {
                     Text(change.title).font(.headline)
-                    if let time = change.time { LabeledContent("When", value: time) }
-                    LabeledContent("Saved to", value: change.destination)
+                    // Full contrast: this is what the user approves.
+                    if let time = change.time { LabeledContent("When") { Text(time).foregroundStyle(.primary) } }
+                    LabeledContent("Saved to") { Text(change.destination).foregroundStyle(.primary) }
                 } footer: {
                     Text("Your AI suggested this. Nothing is saved until you add it.")
                 }
@@ -58,5 +59,7 @@ struct ConfirmationSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+        // Opaque, so the chat behind never shows through what the user is about to approve.
+        .presentationBackground(Color(.systemGroupedBackground))
     }
 }
