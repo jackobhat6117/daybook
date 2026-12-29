@@ -33,6 +33,7 @@ cd web && npm install && npm run dev
 
 Then open `ios/Daybook.xcodeproj` and run it on an iOS 18 or later simulator.
 Add the launch argument `-seedSampleEvents YES` to create a calendar of sample events (debug builds only).
+Add `-showToolChecks YES` for buttons that call each tool without an AI account.
 
 ## Test
 
