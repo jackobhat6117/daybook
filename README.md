@@ -24,6 +24,22 @@ Every write waits for a native confirmation sheet, so the model can propose a ch
 3. `ToolBridge` accepts calls only from the chat page's own origin, and `CalendarTools` answers them with EventKit.
 4. The sign-in window opens as a second web view in a sheet, so the chat page stays loaded behind it.
 
+## Folders
+
+```
+web/                  The chat page (React, AI Connect)
+ios/Daybook/
+  App/                Entry point, main screen, settings
+  Features/
+    Chat/             The web view and the sign-in window
+    Confirmation/     The sheet that asks before any write
+    Day/              The today strip and the two-day list
+  Tools/              The bridge and the four tools the AI can call
+  Shared/             Colours and text scaling
+  Debug/              Sample events, debug builds only
+ios/DaybookTests/     Unit tests, in matching folders
+```
+
 ## Run it
 
 Needs Xcode 26 and Node.js 22 or later.
