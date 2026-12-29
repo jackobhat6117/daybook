@@ -1,0 +1,34 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		D00000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Daybook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D00000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = Daybook; sourceTree = "<group>"; };
+		D00000000000000000000003 = {isa = PBXGroup; children = (D00000000000000000000002, D00000000000000000000012, D00000000000000000000004); sourceTree = "<group>"; };
+		D00000000000000000000004 = {isa = PBXGroup; children = (D00000000000000000000001, D00000000000000000000011); name = Products; sourceTree = "<group>"; };
+		D00000000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D00000000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D00000000000000000000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D00000000000000000000008 = {isa = PBXNativeTarget; buildConfigurationList = D0000000000000000000000B; buildPhases = (D00000000000000000000005, D00000000000000000000006, D00000000000000000000007); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (D00000000000000000000002); name = Daybook; productName = Daybook; productReference = D00000000000000000000001; productType = "com.apple.product-type.application"; };
+		D00000000000000000000009 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2640; }; buildConfigurationList = D0000000000000000000000A; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = D00000000000000000000003; preferredProjectObjectVersion = 77; productRefGroup = D00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (D00000000000000000000008, D00000000000000000000018); };
+		D0000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (D0000000000000000000000C, D0000000000000000000000D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D0000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (D0000000000000000000000E, D0000000000000000000000F); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D0000000000000000000000C = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 18.0; ONLY_ACTIVE_ARCH = YES; ENABLE_TESTABILITY = YES; ALWAYS_SEARCH_USER_PATHS = NO; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; DEBUG_INFORMATION_FORMAT = dwarf; }; name = Debug; };
+		D0000000000000000000000D = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SWIFT_COMPILATION_MODE = wholemodule; ALWAYS_SEARCH_USER_PATHS = NO; }; name = Release; };
+		D0000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Daybook reads your events to answer questions about your day. The answers come from the AI account you sign in with."; INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Daybook adds the reminders you confirm."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = com.example.daybook; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		D0000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Daybook reads your events to answer questions about your day. The answers come from the AI account you sign in with."; INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Daybook adds the reminders you confirm."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = com.example.daybook; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+		D00000000000000000000011 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DaybookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D00000000000000000000012 = {isa = PBXFileSystemSynchronizedRootGroup; path = DaybookTests; sourceTree = "<group>"; };
+		D00000000000000000000015 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D00000000000000000000016 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D00000000000000000000018 = {isa = PBXNativeTarget; buildConfigurationList = D0000000000000000000001B; buildPhases = (D00000000000000000000015, D00000000000000000000016); buildRules = (); dependencies = (D00000000000000000000019); fileSystemSynchronizedGroups = (D00000000000000000000012); name = DaybookTests; productName = DaybookTests; productReference = D00000000000000000000011; productType = "com.apple.product-type.bundle.unit-test"; };
+		D00000000000000000000019 = {isa = PBXTargetDependency; target = D00000000000000000000008; targetProxy = D0000000000000000000001A; };
+		D0000000000000000000001A = {isa = PBXContainerItemProxy; containerPortal = D00000000000000000000009; proxyType = 1; remoteGlobalIDString = D00000000000000000000008; remoteInfo = Daybook; };
+		D0000000000000000000001B = {isa = XCConfigurationList; buildConfigurations = (D0000000000000000000001C, D0000000000000000000001D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D0000000000000000000001C = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.example.daybook.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Daybook.app/Daybook"; }; name = Debug; };
+		D0000000000000000000001D = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.example.daybook.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Daybook.app/Daybook"; }; name = Release; };
+	};
+	rootObject = D00000000000000000000009;
+}

@@ -1,0 +1,71 @@
+import SwiftUI
+import WebKit
+
+struct PopupWindow: Identifiable {
+    let id = UUID()
+    let webView: WKWebView
+}
+
+struct PopupWebView: UIViewRepresentable {
+    let webView: WKWebView
+    func makeUIView(context: Context) -> WKWebView { webView }
+    func updateUIView(_ view: WKWebView, context: Context) {}
+}
+
+struct ChatWebView: UIViewRepresentable {
+    let url: URL
+    @Binding var popup: PopupWindow?
+    @Binding var loadError: String?
+
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let webView = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
+        webView.navigationDelegate = context.coordinator
+        webView.uiDelegate = context.coordinator
+        #if DEBUG
+        webView.isInspectable = true
+        #endif
+        context.coordinator.mainWebView = webView
+        webView.load(URLRequest(url: url))
+        return webView
+    }
+
+    func updateUIView(_ view: WKWebView, context: Context) {
+        context.coordinator.parent = self
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+        var parent: ChatWebView
+        weak var mainWebView: WKWebView?
+
+        init(parent: ChatWebView) { self.parent = parent }
+
+        /// The SDK opens an empty window during the tap, then sends it to the provider.
+        /// Returning a child web view keeps it linked to the page, so the sign-in can report back.
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                     for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            let child = WKWebView(frame: .zero, configuration: configuration)
+            child.navigationDelegate = self
+            child.uiDelegate = self
+            #if DEBUG
+            child.isInspectable = true
+            #endif
+            parent.popup = PopupWindow(webView: child)
+            return child
+        }
+
+        func webViewDidClose(_ webView: WKWebView) {
+            if parent.popup?.webView === webView { parent.popup = nil }
+        }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
+                     withError error: Error) {
+            guard webView === mainWebView, (error as NSError).code != NSURLErrorCancelled else { return }
+            parent.loadError = error.localizedDescription
+        }
+
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
+    }
+}
