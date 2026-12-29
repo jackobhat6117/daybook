@@ -27,6 +27,9 @@ struct ChatWebView: UIViewRepresentable {
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
+        // Without this, the web view shows white in dark mode until the page has loaded.
+        webView.isOpaque = false
+        webView.backgroundColor = Theme.surfaceColor
         #if DEBUG
         webView.isInspectable = true
         #endif
