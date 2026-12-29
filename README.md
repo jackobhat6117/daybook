@@ -3,7 +3,8 @@
 An iPhone day planner with an AI chat, built on [AI Connect](https://github.com/tensorpass/aiconnect).
 The chat's tools are written in Swift and run on the phone, so there is no tool server.
 
-**Status: early version.** The tools work; a full conversation with an AI account is still to be tested.
+**Status: early version.** All four tools answered real questions in the iOS simulator through a TensorPass account.
+It has not run on a physical iPhone yet.
 
 The strip at the top shows what is next today. Tap it for today's and tomorrow's events.
 
@@ -34,6 +35,14 @@ cd web && npm install && npm run dev
 Then open `ios/Daybook.xcodeproj` and run it on an iOS 18 or later simulator.
 Add the launch argument `-seedSampleEvents YES` to create a calendar of sample events (debug builds only).
 Add `-showToolChecks YES` for buttons that call each tool without an AI account.
+
+To offer Sign in with TensorPass, copy `web/.env.example` to `web/.env.local` and add your site key.
+
+## Accessibility
+
+- Follows light and dark mode, in the native views and in the chat.
+- Native text follows the phone's text size. The chat scales with it, up to 1.6 times.
+- Each event reads as one sentence in VoiceOver, and the calendar's name backs up its colour.
 
 ## Test
 
