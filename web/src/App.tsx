@@ -1,4 +1,5 @@
 import { AiChatInline } from '@tensorpass/aiconnect-react';
+import { BridgeCheck } from './BridgeCheck.tsx';
 import { PhoneToolSource } from './phoneTools.ts';
 
 const tools = new PhoneToolSource();
@@ -16,14 +17,17 @@ const SYSTEM = [
 
 export function App() {
   return (
-    <AiChatInline system={SYSTEM} tools={tools} title="Daybook"
-      intro="Ask about your day. Daybook reads your iPhone calendar and sends the events it needs to your AI."
-      suggestions={['What is on my calendar this week?', 'When am I free tomorrow afternoon?']}
-      toolLabels={{
-        list_events: 'Reading your calendar',
-        find_free_time: 'Looking for free time',
-        add_event: 'Asking you to confirm the event',
-        add_reminder: 'Asking you to confirm the reminder',
-      }} />
+    <>
+      {import.meta.env.DEV ? <BridgeCheck tools={tools} /> : null}
+      <AiChatInline system={SYSTEM} tools={tools} title="Daybook"
+        intro="Ask about your day. Daybook reads your iPhone calendar and sends the events it needs to your AI."
+        suggestions={['What is on my calendar this week?', 'When am I free tomorrow afternoon?']}
+        toolLabels={{
+          list_events: 'Reading your calendar',
+          find_free_time: 'Looking for free time',
+          add_event: 'Asking you to confirm the event',
+          add_reminder: 'Asking you to confirm the reminder',
+        }} />
+    </>
   );
 }

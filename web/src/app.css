@@ -2,3 +2,6 @@
 html, body, #root { height: 100%; margin: 0; }
 #root { display: flex; flex-direction: column; }
 #root > :last-child { flex: 1; min-height: 0; }
+.bridge-check { padding: 8px 16px; font-size: 13px; }
+.bridge-check button { min-height: 44px; font: inherit; }
+.bridge-check output { display: block; max-height: 120px; overflow: auto; overflow-wrap: anywhere; }
