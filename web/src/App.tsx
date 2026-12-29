@@ -19,8 +19,8 @@ export function App() {
   return (
     <>
       {import.meta.env.DEV ? <BridgeCheck tools={tools} /> : null}
-      <AiChatInline system={SYSTEM} tools={tools} title="Daybook"
-        intro="Ask about your day. Daybook reads your iPhone calendar and sends the events it needs to your AI."
+      <AiChatInline system={SYSTEM} tools={tools} title="Ask Daybook"
+        intro="Ask about your day. Your AI sees only the events it looks up."
         suggestions={['What is on my calendar this week?', 'When am I free tomorrow afternoon?']}
         toolLabels={{
           list_events: 'Reading your calendar',

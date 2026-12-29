@@ -3,12 +3,15 @@ import Foundation
 
 @MainActor
 final class CalendarTools {
-    private let store = EKEventStore()
+    private let store: EKEventStore
     private let confirmations: ConfirmationCenter
     /// Read at each call, so a trip to another time zone needs no restart.
     private var schedule: Schedule { Schedule() }
 
-    init(confirmations: ConfirmationCenter) { self.confirmations = confirmations }
+    init(confirmations: ConfirmationCenter, store: EKEventStore) {
+        self.confirmations = confirmations
+        self.store = store
+    }
 
     static let definitionsJSON = #"""
     [

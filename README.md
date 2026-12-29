@@ -5,6 +5,8 @@ The chat's tools are written in Swift and run on the phone, so there is no tool 
 
 **Status: early version.** The tools work; a full conversation with an AI account is still to be tested.
 
+The strip at the top shows what is next today. Tap it for today's and tomorrow's events.
+
 | Tool | What it does | Asks first |
 |---|---|---|
 | `list_events` | Lists events for up to 31 days | No |
