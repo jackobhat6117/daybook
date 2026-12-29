@@ -53,3 +53,7 @@ cd ios && xcodebuild test -scheme Daybook -destination 'platform=iOS Simulator,n
 ## Privacy
 
 Events the AI asks for are sent to the AI account you sign in with. TensorPass's free answers are turned off.
+
+## License
+
+Copyright 2026 Eyob Teklu. Licensed under the [Apache License 2.0](LICENSE).
