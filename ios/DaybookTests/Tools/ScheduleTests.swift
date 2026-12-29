@@ -1,0 +1,60 @@
+import Foundation
+import Testing
+@testable import Daybook
+
+struct ScheduleTests {
+    let schedule = Schedule(timeZone: TimeZone(identifier: "Africa/Addis_Ababa")!)
+
+    func at(_ time: String) -> Date { schedule.moment("2026-12-30T\(time)")! }
+    func span(_ from: String, _ to: String) -> DateInterval { DateInterval(start: at(from), end: at(to)) }
+    func gaps(_ busy: [DateInterval], minimum: Double = 30) -> [DateInterval] {
+        Schedule.gaps(in: span("08:00", "20:00"), busy: busy, minimum: minimum * 60)
+    }
+
+    @Test func emptyDayIsOneGap() { #expect(gaps([]) == [span("08:00", "20:00")]) }
+
+    @Test func eventsSplitTheDay() {
+        #expect(gaps([span("13:00", "14:00"), span("09:00", "09:30")])
+            == [span("08:00", "09:00"), span("09:30", "13:00"), span("14:00", "20:00")])
+    }
+
+    @Test func overlappingAndNestedEventsMerge() {
+        #expect(gaps([span("09:00", "12:00"), span("10:00", "10:30"), span("11:00", "13:00")])
+            == [span("08:00", "09:00"), span("13:00", "20:00")])
+    }
+
+    @Test func eventsCrossingTheEdgesAreClipped() {
+        #expect(gaps([span("07:00", "09:00"), span("19:00", "21:00")]) == [span("09:00", "19:00")])
+    }
+
+    @Test func fullDayLeavesNothing() { #expect(gaps([span("07:00", "21:00")]).isEmpty) }
+
+    @Test func gapsOfExactlyTheMinimumStay() {
+        let busy = [span("08:30", "10:00"), span("10:29", "20:00")]
+        #expect(gaps(busy) == [span("08:00", "08:30")])
+    }
+
+    @Test func dayRangeIncludesTheLastDay() throws {
+        #expect(try schedule.dayRange(start: "2026-12-30", end: "2026-12-30").duration == 86_400)
+        #expect(try schedule.dayRange(start: "2026-12-01", end: "2026-12-31").duration == 31 * 86_400)
+    }
+
+    @Test(arguments: [("2026-12-30", "2026-12-29"), ("2026-12-01", "2027-01-01"), ("2026-02-30", "2026-03-01"),
+                      ("30/12/2026", "2026-12-31"), ("", "")])
+    func badDayRangesAreRefused(start: String, end: String) {
+        #expect(throws: ToolError.self) { try schedule.dayRange(start: start, end: end) }
+    }
+
+    @Test(arguments: ["2026-12-30T25:00", "2026-12-30T10:60", "2026-13-01T10:00", "2026-12-30 10:00", "tomorrow"])
+    func badMomentsAreRefused(text: String) { #expect(schedule.moment(text) == nil) }
+
+    @Test func anHourTheClocksSkipIsRefused() {
+        let newYork = Schedule(timeZone: TimeZone(identifier: "America/New_York")!)
+        #expect(newYork.moment("2026-03-08T02:30") == nil)
+        #expect(newYork.moment("2026-03-08T03:30") != nil)
+    }
+
+    @Test func backwardsWindowIsRefused() {
+        #expect(throws: ToolError.self) { try schedule.window(date: "2026-12-30", from: "18:00", to: "09:00") }
+    }
+}
