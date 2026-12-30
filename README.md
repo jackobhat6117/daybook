@@ -6,6 +6,12 @@ The chat's tools are written in Swift and run on the phone, so there is no tool 
 **Status: early version.** All four tools answered real questions in the iOS simulator through a TensorPass account.
 It has not run on a physical iPhone yet.
 
+| The AI asks before it adds | It answers from the calendar | The day list, in dark mode |
+|---|---|---|
+| <img src="docs/screenshots/confirm.png" width="240" alt="A sheet titled Add event, with a walk tomorrow at 3 pm and the buttons Don't add and Add"> | <img src="docs/screenshots/answer.png" width="240" alt="The chat lists the free times tomorrow afternoon and says the walk was added"> | <img src="docs/screenshots/day.png" width="240" alt="The day list in dark mode, showing four events today"> |
+
+Taken in the simulator with sample events.
+
 The strip at the top shows what is next today. Tap it for today's and tomorrow's events.
 
 | Tool | What it does | Asks first |
@@ -38,6 +44,7 @@ ios/Daybook/
   Shared/             Colours and text scaling
   Debug/              Sample events, debug builds only
 ios/DaybookTests/     Unit tests, in matching folders
+docs/screenshots/     The pictures above
 ```
 
 ## Run it
